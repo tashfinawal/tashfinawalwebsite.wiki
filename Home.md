@@ -1,0 +1,1 @@
+You're most likely either lost on the web or want to see how terrible this "Tashfin" guy's code is, but regardless, all visitors are **welcome** to the wiki for the code behind Tashfin Awal's website "tashfinawal.com".
