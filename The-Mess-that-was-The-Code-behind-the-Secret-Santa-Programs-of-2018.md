@@ -13,6 +13,9 @@ Thus came the Secret Santa project, simply just a fun way to make my coding abil
 _Why was every name given a key?_
 Well, if you go to any website for Secret Santa, they can easily take the names and give who's who, and internalize all the data so that no one can ever find out who is whose Secret Santa. I could have done that, as I remarked earlier, but due to time constraints, I thought it better to approach this project with a "Blind Game Master" perspective than a "Masterless Game" perspective. This means that if I wanted, I could easily find out any name and who they are giving their presents to for both of the Secret Santa programs, and I could have even rigged the programs myself so certain people _only_ got certain other people. But I wanted to maintain total transparency, and that's where Github comes in: people can review my code and see that there's no flaws in it that could have changed the random outcome! Oh, and by choosing to assign 5-digit numbers to people's names, it made them a lot harder to identify, because I will easily recognize a person's name or even a word, but it's difficult to recognize and remember multiple 5-digit IDs. And so, when I would be working with the program, debugging and implementing the IDs, I would be using random numbers, which would mean nothing to me, and so I would be as blind as the rest of the group.
 
+_Why does the website look so blocky and plain/lame?_
+Yeah I don't blame you if your eyes hurt after looking at my website. Truth be told, I was focusing more on creating a functional website as soon as possible since I wanted to give people as much time to prepare their gifts for secret Santa! It's why I cut time from making my website more visually appealing, but I still tried to drop some nice things here and there like a splash of colour, some gifs and a banner too! But don't worry, in the coming months I plan to upgrade it's visuals and make it look more like a real website and not a plain text file.
+
 # Back-End
 ## Python
 I'll go through this step by step, but remember, I wasn't able to deduce and figure this out on my first try; it took a lot of trial and error to get to these steps. Perhaps I could do a wiki on how I handle my problem-solving, but, for the sake of efficient reading, I am only going to touch on the steps I took.
@@ -27,7 +30,19 @@ Using the "keys" list and "names" tuple, I was able to assign each key to a name
 
 The beauty of the code is that it can be rerun with the same files again and again and there would be no problem; it would just keep re-writing over itself, so essentially I used dummy names and codes to test my program at every step. Another thing to note is that the program is brilliantly fast due to the strict coding style, which meant less bulky operating and choosing of faster operations.
 
-# Front_End
+### Problems
+* As you may have noticed, I had to "re-open" the "keys" file. Now you may be asking, why didn't I just do that entire operation in one go? And the fact is, I tried. I searched online resources as well as Python's own "help" module, but for some reason I was not able to complete my operations in one go. I think it has something to do with the modes in which I was opening the file (reading vs writing) and how the "open file" module itself must have restrictions so that a user cannot do too many things at once lest there be a critical error.
+* Another problem that I thought I had accounted for is giving someone their _own_ name from the draw. Here is the code:
+`choosing = choice(recipient)`
+    `if choosing != keys[i]:`
+        `key_swap[keys[i]] = choice(recipient)`
+This is something I thought my line handled: `if choosing != keys[i]:`. This means that if `choosing` (a variable I assigned to carry the recipient key) was not the same as the key in the `keys` list at the location of `i` (which would be a number between 0 and the max. number of keys), then `choosing` could be used as the recipient key and matched with the giver key. The recipient key in this case is the code for the person receiving the present, and as you can imagine, the giver key is the code for the person giving the present. `choice` is a module in Python that randomly picks an object from a list, or in this case, from my `recipient` list. Now if you look closely, the problem here is... I **already** assigned a random key to the variable `choosing` through `choosing = choice(recipient)`, and I checked if `choosing` was the same as the giver key, however, when I finally matched the giver key with the recipient key, I basically **chose a new random key** _without_ verifying if this new recipient key is the same as the giver key, this was done through this fatal line: `key_swap[keys[i]] = choice(recipient)`. Instead, here is what I should have done:
+`choosing = choice(recipient)`
+    `if choosing != keys[i]:`
+        `key_swap[keys[i]] = choosing`
+You can see from this that, now, the old recipient key, that was checked to see if it's the same as the giver key, is the one that is being used, **not a random new** recipient key. My OGAGBD group knows very well what happens when programmers don't properly debug, as since it was assigning a random new key without checking for duplicates, one of my friends got their own name, which was definitely embarrassing for me. I basically had to re-deal all the codes. Well now I am willing to bet my left and right kidneys, along with throwing my laptop in the garbage, that the program will never draw a duplicate again, and the code above shows why.
+
+# Front-End
 ## Javascript
 
 ## HTML
