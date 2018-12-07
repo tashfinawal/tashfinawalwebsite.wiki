@@ -21,17 +21,23 @@ Yeah I don't blame you if your eyes hurt after looking at my website. Truth be t
 I'll go through this step by step, but remember, I wasn't able to deduce and figure this out on my first try; it took a lot of trial and error to get to these steps. Perhaps I could do a wiki on how I handle my problem-solving, but, for the sake of efficient reading, I am only going to touch on the steps I took.
 1. First, imported modules that I would be needing, and this list only grew as I kept coding
 1. Created several blank Plain Text Files that I would need for storing valuable information once the program was done running, and of course, I created more as I needed
-1. Populated the "names" file with the strings of names my program would need (of course, this step can be done later)
+1. Populated the `names` file with the strings of names my program would need (of course, this step can be done later)
 1. Declared some variables that I would be using, such as a blank dictionary, list, and number holder
 1. Opened the "names" file and exported all the names, put them into a list, turned the list into a tuple (which is an uneditable list)
-1. Opened the "keys" file and for every name in the "names" tuple, I generated a random integer between 69000 and 70000 (so that all numbers would start with 69), and then wrote each key to the "keys" file
-Re-opened the "keys" file and this time, I took all the keys and put them into a list
-Using the "keys" list and "names" tuple, I was able to assign each key to a name
+1. Opened the `keys` file and for every name in the `names` tuple, I generated a random integer between 69000 and 70000 (so that all numbers would start with 69), and then wrote each key to the `keys` file
+1. Re-opened the `keys` file and this time, I took all the keys and put them into a list
+1. Using the `keys` list and `names` tuple, I was able to assign each key to a name and store it in the list `key_name`
+1. Opened the `keys to names` file and wrote the `key_name` list into the file
+1. Duplicated the `key_name` list into a expendable list called `recipient`
+1. This is where the fun begins: started a loop that would run with the amount of keys there are in the `keys` list
+1. In this loop, assigned number variable `choosing` with a random item from the `recipient` list
+1. Checked if `choosing` is the same as the i-th value of the `keys` list; if it is not the same, choosing and the i-th value of `keys` is paired together and stored in `key_swap`; if the two chosen keys are the same, a while loop will run infinitely until `choosing` and the i-th value of `keys` are different, and once the two are different, the keys are matched and added to `key_swap`.
+1. Opened file keys to keys and wrote the key_swap list to it
 
-The beauty of the code is that it can be rerun with the same files again and again and there would be no problem; it would just keep re-writing over itself, so essentially I used dummy names and codes to test my program at every step. Another thing to note is that the program is brilliantly fast due to the strict coding style, which meant less bulky operating and choosing of faster operations.
+The beauty of the code is that it can be rerun with the same files again and again and there would be no problem; it would just keep re-writing over itself, so essentially I used dummy names and codes to test my program at every step. Another thing to note is that the program is brilliantly fast due to the strict coding style, which meant less bulky operating and choosing of faster operations. After the program runs, I can extract the data from the `keys to keys` file and the `keys to names` file, and put that into the Javascript. Also `recipient` is just a clone of the `keys` list, but the reason it was necessary to clone it is because I needed to keep a clean list of `keys` for record-keeping, and this way I could mutilate `recipient` however I needed to without it affecting the essential data.
 
 ### Problems
-* As you may have noticed, I had to "re-open" the "keys" file. Now you may be asking, why didn't I just do that entire operation in one go? And the fact is, I tried. I searched online resources as well as Python's own "help" module, but for some reason I was not able to complete my operations in one go. I think it has something to do with the modes in which I was opening the file (reading vs writing) and how the "open file" module itself must have restrictions so that a user cannot do too many things at once lest there be a critical error.
+* As you may have noticed, I had to "re-open" the `keys` file. Now you may be asking, why didn't I just do that entire operation in one go? And the fact is, I tried. I searched online resources as well as Python's own `help` module, but for some reason I was not able to complete my operations in one go. I think it has something to do with the modes in which I was opening the file (reading vs writing) and how the `open file` module itself must have restrictions so that a user cannot do too many things at once lest there be a critical error.
 * Another problem that I thought I had accounted for is giving someone their _own_ name from the draw. Here is the code:
 `choosing = choice(recipient)`
     `if choosing != keys[i]:`
@@ -44,5 +50,32 @@ You can see from this that, now, the old recipient key, that was checked to see 
 
 # Front-End
 ## Javascript
+It took me a lot longer to figure out the optimal scripts to use, only because my Javascript is so rusty, but I won't go through my struggles here as I mentioned above, I'll just outline the steps.
+1. Created two variables; one called `key_names`, which store the `keys to names` list; and `key_pairs`, which stores the `keys to keys` list
+1. Filled the variables with their corresponding data
+1. Created a function where a series of prompts will be alerted to the screen of the user
+1. The first prompt will take an input from the user asking for their Christmas Code
+1. The function will then compare that input with the values it has in `key_pairs` over a repeating loop of the length of `key_names`; if it finds the value, it will continue with further prompts, if it does not find the value, it will quit the program
+1. If the program successfully matches the input with a key in `key_pairs`, it will release a bunch of generic alerts to the user, followed by an alert that tells the user who they are the Secret Santa for
+1. Using terminology from the Python section, the program will find the recipient name using the value of the giver key stored in `key_pairs` (this value is essentially another key, the recipient key to be specific), and then using the `key_names` array, it will match the recipient key with a name, and then the alert will be able to spit out a name
+
+The beauty of this is that the on-screen prompts create like a controlled environment in which the user is kind of interacting with the program. Furthermore, it can be run unlimited times if the user ever forgets who they are the secret Santa for. And since most browsers support the prompt function, and it takes less lines and resources to run, which makes it efficient. Also, the prompt requires the user to close the previous prompt before opening the next one, which is effective as a producer since it means that the user is more likely to read and be entertained by the generic and specific prompts.  It took a lot of searching and many different tries before I settled on using "prompts" to get a user's code, as opposed to using a form or handling the input some other way, but I am glad it turned out this way.
 
 ## HTML
+This part was mostly just for fun. Most of it was non-essential except for the implementation of the Javascript function, but the overall HTML (I hope) improved the end-user experience. Firstly, since my pages have different colours for different elements, I decided to embed the styles directly into the HTML file instead of creating a CSS file, as it may have proven more tedious to manage it there. Admittedly, a CSS file will prove more useful once my code grows and becomes more dynamic, as housing the style there would not be efficient in the HTML itself, but that's a problem for the future. I will list the generic HTML changes I made which took my page from a static text file to a less static and slightly more exciting text file.
+* Implementation of colours and font changes everywhere using embedded styles for generic elements
+* Creating custom classes so that I modify _specific_ elements instead of modifying every instance of that element (such as modifying one paragraph instead of modifying every paragraph)
+* Addition of GIFs using an iFrame from GIPHY
+* Renovation of links to buttons, which forward to different webpages, which is a lot more aesthetically pleasing than dry web links
+* Creating a button that would essentially run the Javascript function upon click
+* Added a banner image at the bottom of the Secret Santa pages for added festivity
+* Creating multiple pages and having a successful and clean network between all the pages without any broken links
+* Relocation the change log to another page so that the home page is not clogged
+
+And that basically is the gist of most of the HTML work I did. I know there's a lot more to do to make it visually pleasing, and I wish I had more time to spend more effort on it, but that is a project for the future. Most of the HTML is pretty basic and I used underlying existing elements, such as headers and paragraph, to do much of my formatting, so that made it a lot easier.
+
+# Conclusion
+This was a fun home project that taught me a lot and refreshed a lot more for me, so I am glad I did. Along the way, I had fun with my friends and it was actually useful for something me and my friends needed. The looming deadline of Christmas was also useful in motivating me to do this sooner instead of procrastinating it, so I am thankful I was able to use that to push me to work. If me and my friends do Secret Santa next year, I am for sure cracking down on the website, which will hopefully be more fleshed out, and I intend to pop out a generic Secret Santa that **anybody** could use, without the help of an exterior back-end program and having to manually input it and manually distribute the codes (if I still decide to use the code system). This future task will not be the easiest feat, as I'll have to implement server side code, and that's a branch of web development I haven't dived into, but I am excited for when I do get there.
+
+As always, more exciting things to come.
+Tashfin Awal
